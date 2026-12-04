@@ -18,6 +18,18 @@ impl fmt::Display for Position {
     }
 }
 
+impl PartialOrd for Position {
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+impl Ord for Position {
+    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
+        self.y.cmp(&other.y).then(self.x.cmp(&other.x))
+    }
+}
+
 impl Add for Position {
     type Output = Position;
 
@@ -74,23 +86,15 @@ impl Position {
 
     fn to(&self, dir: Direction, max_x: i32, max_y: i32) -> Option<Self> {
         let new_pos = *self + dir.pos();
-        if new_pos.x >= 0 && new_pos.x < max_x && new_pos.y >= 0 && new_pos.y < max_y
-        {
+        if new_pos.x >= 0 && new_pos.x < max_x && new_pos.y >= 0 && new_pos.y < max_y {
             return Some(new_pos);
         }
         None
     }
 
-    fn toto(
-        &self,
-        dir1: Direction,
-        dir2: Direction,
-        max_x: i32,
-        max_y: i32,
-    ) -> Option<Self> {
+    fn toto(&self, dir1: Direction, dir2: Direction, max_x: i32, max_y: i32) -> Option<Self> {
         let new_pos = *self + dir1.pos() + dir2.pos();
-        if new_pos.x >= 0 && new_pos.x < max_x && new_pos.y >= 0 && new_pos.y < max_y
-        {
+        if new_pos.x >= 0 && new_pos.x < max_x && new_pos.y >= 0 && new_pos.y < max_y {
             return Some(new_pos);
         }
         None
@@ -131,6 +135,11 @@ impl Position {
         self.toto(Direction::Up, Direction::Rigth, max_x as i32, i32::MAX)
     }
     pub fn down_rigth(&self, max_x: usize, max_y: usize) -> Option<Self> {
-        self.toto(Direction::Down, Direction::Rigth, max_x as i32, max_y as i32)
+        self.toto(
+            Direction::Down,
+            Direction::Rigth,
+            max_x as i32,
+            max_y as i32,
+        )
     }
 }
